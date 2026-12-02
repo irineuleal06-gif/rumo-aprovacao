@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#4338ca">
+<title>Rumo à Aprovação · Professor II SJM</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f5fb;--card:#fff;--ink:#141631;--mut:#646886;--line:#e4e6f2;--pri:#4338ca;--pri2:#6366f1;--soft:#eef0ff;--acc:#ff6b57;--ok:#16a34a;--okS:#e7f8ee;--sh:0 1px 2px rgba(20,22,49,.06),0 8px 24px rgba(20,22,49,.06);--r:18px}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1022;--card:#171a33;--ink:#eef0ff;--mut:#a3a7c7;--line:#2a2e52;--soft:#232861;--okS:#12321f;--sh:none}}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'Plus Jakarta Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+a{color:inherit}
+button{font:inherit;cursor:pointer;color:inherit}
+h1,h2,h3{margin:0;line-height:1.15;letter-spacing:-.01em}
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:linear-gradient(120deg,#312e81,#4338ca 55%,#6366f1);color:#fff;padding:env(safe-area-inset-top) 0 0}
+.topin{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:14px;padding:12px 18px}
+.logo{white-space:nowrap;display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;text-decoration:none;color:#fff}
+.logo i{width:34px;height:34px;border-radius:10px;background:#fff;display:grid;place-items:center}
+.logo i svg{width:20px;height:20px}
+.tnav{display:flex;gap:4px;margin-left:18px}
+.tnav a{color:#dfe1ff;text-decoration:none;font-weight:600;font-size:15px;padding:8px 12px;border-radius:10px}
+.tnav a.on,.tnav a:hover{background:rgba(255,255,255,.16);color:#fff}
+.sp{flex:1}
+.pill{background:rgba(255,255,255,.16);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;white-space:nowrap}
+.pill b{color:#ffd9d3}
+/* layout */
+main{max-width:1240px;margin:0 auto;padding:22px 18px 110px}
+.view{display:none}.view.on{display:block;animation:fd .25s ease}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.sec{margin:30px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-size:21px}
+.sec a{font-weight:600;font-size:14px;color:var(--pri2);text-decoration:none}
+/* início */
+.hero{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px}
+.today{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.today .th{position:relative;min-height:230px;background:#1e1b4b center/cover}
+.today .th::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,13,50,.05),rgba(15,13,50,.25))}
+.pb{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);width:66px;height:66px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pb svg{width:26px;height:26px;margin-left:4px;fill:var(--pri)}
+.today .tx{padding:22px;display:flex;flex-direction:column;gap:10px}
+.eye{font-size:13px;font-weight:700;color:var(--acc)}
+.today h1{font-size:clamp(22px,2.6vw,28px)}
+.meta{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 20px;border-radius:12px;border:0;background:var(--pri);color:#fff;font-weight:700;text-decoration:none}
+.btn:hover{background:#3730a3}
+.btn.gh{background:var(--soft);color:var(--pri)}
+@media(prefers-color-scheme:dark){.btn.gh{color:#c7cbff}}
+.btn:focus-visible,.tab:focus-visible,.opt:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.stats{padding:22px;display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center}
+.ring{--p:0;width:118px;height:118px;border-radius:50%;background:conic-gradient(var(--pri2) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.ring div{width:92px;height:92px;border-radius:50%;background:var(--card);display:grid;place-items:center;text-align:center;font-weight:800;font-size:24px;line-height:1}
+.ring small{display:block;font-size:11px;color:var(--mut);font-weight:600;margin-top:4px}
+.kp{display:grid;gap:10px}
+.kp div{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--mut);border-bottom:1px dashed var(--line);padding-bottom:8px}
+.kp b{color:var(--ink);font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.wd{padding:12px 10px;text-align:center;border-radius:14px;border:1px solid var(--line);background:var(--card);text-decoration:none;display:block}
+.wd small{display:block;color:var(--mut);font-size:12px;font-weight:600}
+.wd b{display:block;font-size:20px;margin:2px 0 6px}
+.wd .dot{height:6px;border-radius:4px;background:var(--line);overflow:hidden}.wd .dot i{display:block;height:100%;background:var(--ok)}
+.wd.now{border:2px solid var(--pri2);background:var(--soft)}
+.mods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.mod{padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none}
+.mi{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-weight:800;color:#fff;font-size:18px}
+.mod h3{font-size:17px}
+.mod p{margin:0;color:var(--mut);font-size:14px}
+.bar{height:8px;border-radius:6px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;border-radius:6px}
+/* aula */
+.lesson{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:20px;align-items:start}
+.crumb{font-size:14px;color:var(--mut);margin-bottom:8px;display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.tag{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff}
+.lesson h1{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+.player{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#0b0a24;box-shadow:var(--sh)}
+.player iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.fac{position:absolute;inset:0;border:0;padding:0;background:#0b0a24 center/cover;display:block;width:100%}
+.fac::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,8,40,.85),rgba(10,8,40,.1) 55%)}
+.fac .pb{width:76px;height:76px;transition:transform .2s}
+.fac:hover .pb{transform:translate(-50%,-50%) scale(1.07)}
+.fac .cap{position:absolute;z-index:2;left:20px;right:20px;bottom:16px;color:#fff;text-align:left}
+.fac .cap b{display:block;font-size:clamp(16px,2vw,20px)}
+.fac .cap span{font-size:13px;opacity:.85}
+.vlist{display:flex;gap:10px;overflow-x:auto;padding:12px 2px 4px;scroll-snap-type:x mandatory}
+.vi{flex:none;width:220px;scroll-snap-align:start;display:flex;gap:10px;align-items:center;padding:8px;border-radius:14px;border:1px solid var(--line);background:var(--card);text-align:left}
+.vi.on{border:2px solid var(--pri2);background:var(--soft)}
+.vi .mini{width:64px;height:40px;border-radius:8px;background:#222 center/cover;flex:none;position:relative}
+.vi .mini.ok::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;background:rgba(22,163,74,.75);color:#fff;font-weight:800;border-radius:8px}
+.vi span{font-size:13px;font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.vi small{display:block;color:var(--mut);font-weight:500;font-size:11.5px}
+.watch{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0 4px;flex-wrap:wrap}
+.chk{display:inline-flex;align-items:center;gap:10px;font-weight:600;cursor:pointer;min-height:44px}
+.chk input{appearance:none;width:24px;height:24px;border:2px solid var(--mut);border-radius:7px;margin:0;display:grid;place-items:center;flex:none;cursor:pointer}
+.chk input:checked{background:var(--ok);border-color:var(--ok)}
+.chk input:checked::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+.chk input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tabs{display:flex;gap:6px;border-bottom:1px solid var(--line);margin-top:18px;overflow-x:auto}
+.tab{flex:none;background:none;border:0;padding:12px 14px;font-weight:700;color:var(--mut);border-bottom:3px solid transparent;margin-bottom:-1px}
+.tab.on{color:var(--pri2);border-color:var(--pri2)}
+.pane{display:none;padding:18px 2px}.pane.on{display:block}
+.resumo{padding:20px 22px}
+.resumo h3{font-size:16px;margin-bottom:10px}
+.resumo ul{margin:0;padding-left:20px}.resumo li{margin-bottom:8px}
+.tip{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px}
+.mats{display:grid;gap:10px}
+.mat{display:flex;gap:14px;align-items:center;padding:14px 16px;text-decoration:none}
+.mat .ic{width:42px;height:42px;border-radius:10px;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;flex:none}
+.mat b{display:block;font-size:15px}.mat small{color:var(--mut)}
+.mat .go{margin-left:auto;color:var(--mut);font-weight:700}
+.tasks{display:grid;gap:8px}
+.task{padding:10px 16px}
+.task label{width:100%}
+.task.done span{text-decoration:line-through;color:var(--mut)}
+.q{padding:18px 20px;margin-bottom:12px}
+.q p{margin:0 0 12px;font-weight:700}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--bg);font-weight:500;min-height:46px}
+.opt.right{background:var(--okS);border-color:var(--ok);font-weight:700}
+.opt.wrong{background:#ffe9e6;border-color:var(--acc);color:#9b2c1f}
+.exp{margin-top:10px;font-size:14px;color:var(--mut);display:none}.q.ans .exp{display:block}
+.side{position:sticky;top:84px;display:grid;gap:14px}
+.sideb{padding:18px}
+.sideb h3{font-size:15px;margin-bottom:10px}
+.dp{font-size:34px;font-weight:800}
+.navl{display:grid;gap:8px;margin-top:12px}
+.nextc{display:flex;gap:12px;align-items:center;padding:10px;border-radius:12px;background:var(--bg);text-decoration:none}
+.nextc .mini{width:72px;height:44px;border-radius:8px;background:#222 center/cover;flex:none}
+.nextc small{color:var(--mut);display:block;font-size:12px}
+.nextc b{font-size:14px;line-height:1.3;display:block}
+.done-b{width:100%;margin-top:12px}
+/* cronograma */
+.wk{font-weight:800;font-size:16px;margin:24px 0 10px;color:var(--mut)}
+.rows{display:grid;gap:8px}
+.row{display:grid;grid-template-columns:110px 88px minmax(0,1fr) 54px;gap:14px;align-items:center;padding:10px 14px;text-decoration:none}
+.row .th2{width:88px;height:52px;border-radius:9px;background:#222 center/cover}
+.row .dt{font-weight:700;font-size:14px;white-space:nowrap}
+.row .dt small{display:block;color:var(--mut);font-weight:600}
+.row b{display:block;font-size:15px;line-height:1.3}
+.row small{color:var(--mut);font-size:13px}
+.row .pc{font-weight:800;text-align:right;font-size:14px}
+.row.now{border:2px solid var(--pri2)}
+.row.full .pc{color:var(--ok)}
+.filt{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;min-height:40px}
+.chip.on{background:var(--pri);border-color:var(--pri);color:#fff}
+/* prova */
+table{width:100%;border-collapse:collapse}
+th,td{padding:12px 14px;border-bottom:1px solid var(--line);text-align:left;font-size:15px}
+th{font-size:13px;color:var(--mut)}
+td.n{text-align:right;white-space:nowrap}
+.note{font-size:14px;color:var(--mut)}
+textarea{width:100%;min-height:90px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:12px;font:14px/1.4 monospace}
+/* nav móvel */
+.bnav{display:none}
+@media(max-width:980px){.lesson{grid-template-columns:1fr}.side{position:static}.hero{grid-template-columns:1fr}}
+@media(max-width:760px){
+ .tnav{display:none}
+ .pill .lg{display:none}
+ .logo{font-size:16px}
+ .today{grid-template-columns:1fr}.today .th{min-height:190px}
+ .week{grid-template-columns:repeat(7,minmax(44px,1fr));overflow-x:auto}
+ .row{grid-template-columns:72px minmax(0,1fr) 44px}.row .th2{display:none}
+ .stats{grid-template-columns:1fr;justify-items:center}.kp{width:100%}
+ .bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
+ .bnav a{flex:1;text-align:center;text-decoration:none;font-size:12px;font-weight:700;color:var(--mut);padding:6px 0;border-radius:10px}
+ .bnav a svg{display:block;margin:0 auto 2px;width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2}
+ .bnav a.on{color:var(--pri2)}
+}
+@media(prefers-reduced-motion:reduce){.view.on{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin">
+ <a class="logo" href="#inicio"><i><svg viewBox="0 0 24 24" fill="#4338ca"><path d="M12 3 1 9l11 6 9-4.9V17h2V9L12 3zm-6 9.2V16c0 1.7 2.7 4 6 4s6-2.3 6-4v-3.8l-6 3.3-6-3.3z"/></svg></i>Rumo à Aprovação</a>
+ <nav class="tnav"><a href="#inicio" data-n="inicio">Início</a><a href="#hoje" data-n="aula">Aula de hoje</a><a href="#cronograma" data-n="cronograma">Cronograma</a><a href="#materiais" data-n="materiais">Apostilas</a><a href="#prova" data-n="prova">A prova</a></nav>
+ <span class="sp"></span>
+ <span class="pill" id="cd">—</span>
+</div></header>
+
+<main>
+<section class="view" id="v-inicio">
+ <div class="hero">
+  <div class="card today" id="todayCard"></div>
+  <div class="card stats">
+   <div class="ring" id="ring"><div><span id="pct">0%</span><small>do curso</small></div></div>
+   <div class="kp">
+    <div>Aulas concluídas <b id="kDone">0</b></div>
+    <div>Sequência de dias <b id="kStreak">0</b></div>
+    <div>Questões acertadas <b id="kQ">0</b></div>
+    <div>Prova <b>qua, 27/01</b></div>
+   </div>
+  </div>
+ </div>
+ <div class="sec"><h2>Sua semana</h2><a href="#cronograma">Ver cronograma completo</a></div>
+ <div class="week" id="week"></div>
+ <div class="sec"><h2>Módulos do curso</h2></div>
+ <div class="mods" id="mods"></div>
+</section>
+
+<section class="view" id="v-aula"><div id="aula"></div></section>
+
+<section class="view" id="v-cronograma">
+ <h1 style="font-size:30px;margin-bottom:6px">Cronograma de estudos</h1>
+ <p class="meta" style="margin:0 0 14px">57 dias de aula, de 1º/12 a 26/01. Toque em um dia para abrir a aula.</p>
+ <div class="filt" id="filt"></div>
+ <div id="sched"></div>
+</section>
+
+<section class="view" id="v-materiais">
+ <h1 style="font-size:30px;margin-bottom:6px">Apostilas e materiais</h1>
+ <p class="meta" style="margin:0 0 14px">PDFs gratuitos de cursinhos e universidades, e o texto oficial de cada lei do edital.</p>
+ <div id="lib"></div>
+</section>
+
+<section class="view" id="v-prova">
+ <h1 style="font-size:30px;margin-bottom:14px">Como a prova é pontuada</h1>
+ <div class="card" style="overflow-x:auto"><table>
+  <thead><tr><th>Disciplina</th><th>Questões</th><th>Valor</th><th>Máx.</th><th>Mín.</th></tr></thead>
+  <tbody>
+   <tr><td>Conhecimentos Específicos</td><td class="n">20</td><td class="n">3 pts</td><td class="n">60</td><td class="n">30</td></tr>
+   <tr><td>Português</td><td class="n">10</td><td class="n">2 pts</td><td class="n">20</td><td class="n">8</td></tr>
+   <tr><td>Legislação Educacional e Conhecimentos Gerais do Município</td><td class="n">10</td><td class="n">1 pt</td><td class="n">10</td><td class="n">4</td></tr>
+   <tr><td>Redação</td><td class="n">1</td><td class="n">30 pts</td><td class="n">30</td><td class="n">15</td></tr>
+  </tbody></table></div>
+ <p>Mínimo de 45 pontos nas objetivas e 15 na redação. Por isso o curso dá mais tempo aos <b>Conhecimentos Específicos</b> (cada questão vale 3) e à <b>Redação</b> (vale metade da objetiva), com 30 minutos de Português quase todo dia.</p>
+ <div class="card resumo" style="margin-top:18px">
+  <h3>Usar o progresso em outro aparelho</h3>
+  <p class="note" style="margin-top:0">Seu progresso fica salvo neste aparelho. Para levar ao celular ou computador, copie o código abaixo e cole no outro aparelho.</p>
+  <textarea id="code" readonly></textarea>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+   <button class="btn" id="copy">Copiar meu código</button>
+   <button class="btn gh" id="imp">Colar código de outro aparelho</button>
+  </div>
+  <p class="note" id="impMsg"></p>
+ </div>
+ <p class="note">Programa de Português e formato da redação não estavam nas imagens do edital enviadas; confira no edital completo.</p>
+</section>
+</main>
+
+<nav class="bnav">
+ <a href="#inicio" data-n="inicio"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Início</a>
+ <a href="#hoje" data-n="aula"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg>Aula</a>
+ <a href="#cronograma" data-n="cronograma"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Agenda</a>
+ <a href="#materiais" data-n="materiais"><svg viewBox="0 0 24 24"><path d="M4 4h11l5 5v11H4z"/><path d="M15 4v5h5"/></svg>Apostilas</a>
+ <a href="#prova" data-n="prova"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Prova</a>
+</nav>
+
+<script>
+{
+/* ---------- materiais ---------- */
+const L={
+ cf:['Constituição Federal (arts. 205 a 214)','https://www.planalto.gov.br/ccivil_03/constituicao/constituicao.htm','LEI'],
+ ldb:['LDB · Lei 9.394/96 (texto oficial)','https://www.planalto.gov.br/ccivil_03/leis/l9394.htm','LEI'],
+ eca:['ECA · Lei 8.069/90 (texto oficial)','https://www.planalto.gov.br/ccivil_03/leis/l8069.htm','LEI'],
+ lbi:['LBI · Lei 13.146/15 (texto oficial)','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13146.htm','LEI'],
+ bul:['Lei 13.185/2015 · Bullying','https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2015/lei/l13185.htm','LEI'],
+ bul2:['Lei 14.811/2024 · Bullying no Código Penal','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2024/lei/l14811.htm','LEI'],
+ eja:['Resolução CNE/CEB 3/2025 · EJA','https://www.in.gov.br/en/web/dou/-/resolucao-cne/ceb-n-3-de-8-de-abril-de-2025-622879826','LEI'],
+ sne:['LC 220/2025 · Sistema Nacional de Educação','https://www.planalto.gov.br/ccivil_03/LEIS/LCP/Lcp220.htm','LEI'],
+ d1:['Decreto 12.686/2025 · Política de Ed. Especial Inclusiva','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/d12686.htm','LEI'],
+ d2:['Decreto 12.773/2025 · altera o 12.686','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2025/decreto/D12773.htm','LEI'],
+ pne:['PNE · Lei 15.388/2026 (com anexos)','https://in.gov.br/en/web/dou/-/lei-n-15.388-de-14-de-abril-de-2026-699917783','LEI'],
+ pned:['Lei 14.533/2023 · Educação Digital','https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14533.htm','LEI'],
+ tdah:['Lei 14.254/2021 · Dislexia e TDAH','https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2021/lei/l14254.htm','LEI'],
+ bncc:['BNCC · site oficial do MEC','https://basenacionalcomum.mec.gov.br/','SITE'],
+ piagetUSP:['Resumo: Piaget (USP)','https://cursosextensao.usp.br/pluginfile.php/775004/mod_resource/content/1/Resumo%20Piaget.pdf','PDF'],
+ piagetUNESP:['Piaget e a prática educacional (UNESP)','https://acervodigital.unesp.br/bitstream/123456789/141/3/01d08t02.pdf','PDF'],
+ teorias:['As teorias da aprendizagem (Fiocruz)','https://novoportaltic.fiocruz.br/sites/default/files/documentos/as-teorias-da-aprendizagem.pdf','PDF'],
+ vygotsky:['Vygotsky e a prática pedagógica (artigo UFU)','https://seer.ufu.br/index.php/emrevista/article/download/7921/5027','PDF'],
+ ausubel:['Ausubel e a aprendizagem significativa (Nova Escola)','https://midiasstoragesec.blob.core.windows.net/001/2017/08/david-ausubel-e-a-aprendizagem-significativa.pdf','PDF'],
+ psico:['Psicogênese da língua escrita (artigo UFRN)','https://periodicos.ufrn.br/educacaoemquestao/article/download/8801/6271/23961','PDF'],
+ hist:['História da Educação no Brasil (eduCAPES)','https://educapes.capes.gov.br/bitstream/capes/207142/2/Historia%20da%20educa%c3%a7%c3%a3o.pdf','PDF'],
+ inter:['Interdisciplinaridade e projetos · IBAM (Mais Aprovação)','https://maisaprovacao.com/old/wp-content/uploads/2026/04/leninha-de-morais-interdisciplinaridade-e-projetos-ibam.pdf','PDF'],
+ didat:['Didática · simulado (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/08/Leninha-de-Morais-Didatica-Simulado.pdf','PDF'],
+ revIBAM:['Revisaço IBAM · Conhecimentos Pedagógicos','https://maisaprovacao.com/wp-content/uploads/2023/10/Revisaco-IBAM-Conhecimentos-Pedagogicos-Professora-Giselly-Dias.pdf','PDF'],
+ dcn:['DCNs para a Educação Básica (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/03/DCNS-para-Educacao-Basica-Live-Leninha-30.03.2026.pdf','PDF'],
+ bulPDF:['Lei 13.185 comentada (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/07/Giselly-Dias-Lei-no-13.185_2015-Bullying.pdf','PDF'],
+ ldbPDF:['LDB 2026 com atualizações (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/08/Giselly-Dias-LDB-2026-Atualizacoes-Mais-Aprovacao.pdf','PDF'],
+ ecaPDF:['ECA · simulado (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/08/Giselly-Dias-ECA-Mais-Aprovacao-Simulado.pdf','PDF'],
+ coesao:['Coesão e coerência · simulado (Mais Aprovação)','https://www.maisaprovacao.com/wp-content/uploads/2026/08/Fernanda-Santos-Coesao-e-Coerencia-Simulado.pdf','PDF']
+};
+const LIB=[['Teorias e fundamentos',['piagetUSP','piagetUNESP','teorias','vygotsky','ausubel','psico','hist']],['Prática pedagógica e revisões IBAM',['inter','didat','revIBAM','dcn']],['Legislação comentada',['ldbPDF','ecaPDF','bulPDF']],['Leis e normas oficiais do edital',['cf','ldb','eca','lbi','bul','bul2','d1','d2','pne','sne','eja','pned','tdah','bncc']],['Português',['coesao']]];
+/* ---------- módulos ---------- */
+const M={
+ f:['Fundamentos da Educação','#6366f1','Teorias da aprendizagem, desenvolvimento, história, filosofia e sociologia.'],
+ p:['Prática Pedagógica','#f59e0b','Planejamento, avaliação, projetos, metodologias ativas, tecnologias e IA.'],
+ c:['Currículo e Gestão','#8b5cf6','Gestão democrática, PPP, currículo, BNCC, TCTs e IDEB.'],
+ i:['Educação Inclusiva','#10b981','Inclusão, AEE, LBI, currículo adaptado, transtornos e bullying.'],
+ l:['Legislação Educacional','#ef4444','CF, LDB, ECA, PNE 2026, SNE, EJA e o município.'],
+ r:['Redação, revisão e simulados','#0ea5e9','Redações semanais, simulados IBAM e reta final.']
+};
+/* v:[id,título,professor]  k:resumo  m:materiais  a:atividades  q:[pergunta,[opções],certa,explicação]  pt:[tema,id,professor] */
+const D=[
+{m:'f',t:'Teorias da aprendizagem I: Piaget',v:[['VYU74W5pW1c','Piaget: epistemologia genética','Focus Concursos'],['pnxi5gqRRYU','Construtivismo','Focus Concursos']],k:['Epistemologia genética (construtivismo): o sujeito constrói o conhecimento agindo sobre o objeto.','Assimilação incorpora o novo a esquemas que já existem; acomodação modifica os esquemas; equilibração é o processo que busca o equilíbrio entre os dois.','Estágios: sensório-motor (0 a 2), pré-operatório (2 a 7), operatório concreto (7 a 11/12) e operatório formal (12 em diante).','Fatores do desenvolvimento: maturação, experiência física, interação social e equilibração.'],mt:['piagetUSP','piagetUNESP'],a:['Monte um quadro com os 4 estágios, idade e 2 características de cada.'],q:[['Para Piaget, o processo em que a criança modifica seus esquemas para dar conta de algo novo chama-se:',['Assimilação','Acomodação','Maturação','Reforço'],1,'Na acomodação o esquema muda; na assimilação o objeto é incorporado a um esquema que já existe.'],['O pensamento hipotético-dedutivo é típico do estágio:',['Sensório-motor','Pré-operatório','Operatório concreto','Operatório formal'],3,'A partir dos 12 anos, no operatório formal, o adolescente raciocina sobre hipóteses e abstrações.']],pt:['Interpretação de texto','GXyFAA5GZuU']},
+{m:'f',t:'Teorias da aprendizagem II: Vygotsky e Wallon',v:[['aXzQvOPOg-M','Vygotsky e o sociointeracionismo','Focus Concursos'],['1NxB74G0PQw','Henri Wallon','Focus Concursos']],k:['Vygotsky: sociointeracionismo; a aprendizagem impulsiona o desenvolvimento.','Zona de Desenvolvimento Proximal: distância entre o nível real (faz sozinho) e o potencial (faz com ajuda).','Mediação por instrumentos e signos; a linguagem organiza o pensamento.','Wallon: afetividade, emoção e movimento; a pessoa é completa (afetivo, cognitivo e motor).','Estágios de Wallon: impulsivo-emocional, sensório-motor e projetivo, personalismo, categorial e puberdade/adolescência.'],mt:['vygotsky','teorias'],a:['Tabela comparando Piaget, Vygotsky e Wallon (ideia central, papel do professor).'],q:[['A distância entre o que a criança faz sozinha e o que faz com ajuda de alguém mais experiente é a:',['Zona de desenvolvimento real','Zona de desenvolvimento proximal','Equilibração','Fase personalista'],1,'É a ZDP, onde o ensino deve atuar segundo Vygotsky.'],['Para Wallon, o desenvolvimento integra:',['Apenas a cognição','Afetividade, cognição e motricidade','Somente fatores biológicos','Reforços do ambiente'],1,'Wallon vê a criança como pessoa completa, com destaque para a afetividade.']],pt:['Tipologia e gêneros textuais','Yj0cJ3D9WUg']},
+{m:'f',t:'Teorias da aprendizagem III: Skinner, Ausubel e Gardner',v:[['Lj2de6-_Zoo','Skinner e o behaviorismo','Pedagogia para Concurso'],['zNjBtxmv5sA','Ausubel: aprendizagem significativa',''],['pL5St9rmt_M','Gardner: inteligências múltiplas','']],k:['Behaviorismo (Skinner): condicionamento operante; o comportamento é moldado por reforços positivos e negativos.','Ausubel: aprendizagem significativa ancora a informação nova nos subsunçores (conhecimentos prévios); oposta à aprendizagem mecânica.','Organizadores prévios preparam a estrutura cognitiva para o novo conteúdo.','Gardner: inteligências linguística, lógico-matemática, espacial, musical, corporal-cinestésica, interpessoal, intrapessoal e naturalista.'],mt:['ausubel','teorias',L.cf&&'cf'],a:['Leia os arts. 205 e 206 da Constituição e anote os princípios do ensino.'],q:[['Na teoria de Ausubel, os conhecimentos prévios que ancoram a informação nova chamam-se:',['Esquemas','Subsunçores','Reforçadores','Signos'],1,'Subsunçores são os conceitos já presentes na estrutura cognitiva do aluno.'],['O condicionamento operante, com uso de reforços, está associado a:',['Skinner','Wallon','Gardner','Paulo Freire'],0,'Skinner é o principal nome do behaviorismo radical.']]},
+{m:'f',t:'Desenvolvimento da criança e psicogênese da escrita',v:[['VlxVf6sI79U','Psicogênese da língua escrita',''],['ICWieE_Kfoc','Piaget, Vygotsky e Wallon: como cai na prova','']],k:['Desenvolvimento motor: cefalocaudal (da cabeça para os pés) e próximo-distal (do centro para as extremidades); coordenação ampla antes da fina.','Desenvolvimento afetivo: vínculo, emoção e autonomia (Wallon, Erikson).','Perceptivo: percepção visual, auditiva, tátil e espacial se refinam com a experiência.','Emilia Ferreiro e Ana Teberosky: níveis pré-silábico, silábico, silábico-alfabético e alfabético.'],mt:['psico'],a:['Mapa mental das 4 dimensões do desenvolvimento (cognitivo, afetivo, motor, perceptivo).'],q:[['A criança que usa uma letra para cada sílaba (ex.: AO para GATO) está no nível:',['Pré-silábico','Silábico','Silábico-alfabético','Alfabético'],1,'No nível silábico cada sílaba é representada por uma letra, com ou sem valor sonoro.'],['O desenvolvimento motor ocorre no sentido:',['Dos pés para a cabeça','Cefalocaudal e próximo-distal','Aleatório','Fino antes do amplo'],1,'Primeiro o controle da cabeça e do tronco, depois braços, mãos e dedos.']],pt:['Ortografia','81TwAPF9XeU']},
+{m:'f',t:'História da Educação no Brasil',v:[['eTYWvbW8XPw','Breve história da educação no Brasil',''],['AHkvW2-SloI','Manifesto dos Pioneiros da Educação Nova','']],k:['Jesuítas (1549 a 1759) e o Ratio Studiorum.','Reformas pombalinas: expulsão dos jesuítas e criação das aulas régias.','Manifesto dos Pioneiros da Educação Nova (1932): escola pública, laica, gratuita e obrigatória.','LDBs: 4.024/61, 5.692/71 e 9.394/96; Paulo Freire e a educação popular.'],mt:['hist'],a:['Linha do tempo com 8 marcos (1549 a 1996).'],q:[['O Manifesto dos Pioneiros da Educação Nova (1932) defendia:',['Ensino religioso obrigatório','Escola pública, laica, gratuita e obrigatória','O fim da escola pública','Ensino só para as elites'],1,'O Manifesto é marco da defesa da escola pública brasileira.'],['A expulsão dos jesuítas e a criação das aulas régias estão ligadas:',['À Reforma Capanema','Às reformas pombalinas','À LDB de 1961','Ao Manifesto de 1932'],1,'Marquês de Pombal expulsou os jesuítas em 1759.']]},
+{m:'r',t:'Revisão da semana 1 + Redação 1',v:[['KkbFZGvj50g','Como fazer dissertação argumentativa','Turma de Redação Concursos'],['M7CUtLM-uYY','Redação para concurso','Prof.ª Cleuza Cecato']],k:['A redação vale 30 pontos (mínimo 15): metade do peso da prova objetiva.','Estrutura: introdução com tese, dois parágrafos de desenvolvimento com argumentos e conclusão com proposta.','Use repertório da área: Paulo Freire, LDB, BNCC, dados do IDEB.'],mt:[],a:['Revise os resumos da semana (30 min).','Redação cronometrada (60 min): "Os desafios da inclusão na escola pública".','Releia e corrija: a tese está clara? Usou conectivos? A conclusão retoma a tese?']},
+{m:'f',t:'Tendências pedagógicas',v:[['P88eb0Fj7iU','Tendências pedagógicas','Focus Concursos'],['N9zWzsPLSpo','Liberais x progressistas','']],k:['Libâneo, tendências liberais: tradicional, renovada progressivista, renovada não-diretiva e tecnicista.','Tendências progressistas: libertadora (Freire), libertária e crítico-social dos conteúdos.','Saviani: pedagogia histórico-crítica.'],mt:['teorias'],a:['Quadro: tendência, papel do professor, papel do aluno e método.'],q:[['Segundo Libâneo, pertence às tendências progressistas:',['Tecnicista','Tradicional','Crítico-social dos conteúdos','Renovada não-diretiva'],2,'As progressistas são libertadora, libertária e crítico-social dos conteúdos.'],['Na tendência tecnicista a ênfase está em:',['Diálogo e conscientização','Técnicas, eficiência e objetivos instrucionais','Autogestão','Afetividade'],1,'O tecnicismo busca eficiência e produtividade, com objetivos operacionais.']],pt:['Acentuação gráfica','lZb8yx7oSm8','Prof.ª Daniela Tatarin']},
+{m:'f',t:'Paulo Freire e sociologia da educação',v:[['aR3W-2VUOrY','Paulo Freire','Focus Concursos'],['9_AD2KFmaeY','Bourdieu e a escola',''],['8nLKxNLBW64','Durkheim e a educação','']],k:['Freire: educação bancária (deposita conteúdos) x problematizadora (dialógica).','Autonomia, diálogo, conscientização: "ensinar não é transferir conhecimento".','Durkheim: educação como socialização das novas gerações.','Bourdieu: capital cultural, reprodução e violência simbólica.'],mt:[],a:['Leia os arts. 1º a 7º da LDB.','Escreva 3 frases de Freire que você usaria na redação.'],q:[['Freire chama de educação bancária a prática em que:',['O professor deposita conteúdos em um aluno passivo','O aluno pesquisa em bancos de dados','A escola cobra mensalidade','Professor e aluno dialogam'],0,'Na educação bancária o aluno é visto como recipiente vazio.'],['Capital cultural e violência simbólica são conceitos de:',['Durkheim','Bourdieu','Piaget','Skinner'],1,'Bourdieu mostrou como a escola pode reproduzir desigualdades.']]},
+{m:'p',t:'Planejamento',v:[['1guLyIBIrPA','Planejamento escolar',''],['5P0D6AwI0nc','Plano de aula: elementos','']],k:['Níveis: educacional (sistema), escolar (PPP), de ensino/curricular e plano de aula.','Plano de aula: objetivos, conteúdos, metodologia, recursos e avaliação.','O planejamento é flexível, contínuo e participativo (Libâneo, Vasconcellos).'],mt:['didat'],a:['Escreva um plano de aula curto usando os 5 elementos.'],q:[['O documento que expressa a proposta da escola como um todo é o:',['Plano de aula','Projeto político-pedagógico','Plano de ensino','Diário de classe'],1,'O PPP orienta toda a escola; os planos de ensino e de aula derivam dele.'],['Um bom planejamento deve ser:',['Rígido e imutável','Flexível e contínuo','Feito só no início do ano','Igual para todas as turmas'],1,'O planejamento é revisto conforme a realidade da turma.']],pt:['Classes de palavras','ltrzPijgKi4','Prof. Álvaro Ferreira']},
+{m:'p',t:'Avaliação da aprendizagem',v:[['xuyog8q0Lpk','Avaliação segundo Luckesi',''],['aytC9XVrJao','Avaliação diagnóstica, formativa e somativa','']],k:['Funções: diagnóstica (antes), formativa (durante) e somativa (ao final).','Luckesi: avaliação x exame; avaliar para incluir e reorientar.','Jussara Hoffmann: avaliação mediadora.','LDB art. 24, V: avaliação contínua e cumulativa, com prevalência dos aspectos qualitativos sobre os quantitativos.'],mt:['didat','ldb'],a:['Leia o art. 24 da LDB.'],q:[['A avaliação feita no início, para conhecer o que o aluno já sabe, é a:',['Somativa','Diagnóstica','Classificatória','Final'],1,'A diagnóstica orienta o planejamento.'],['Pela LDB, a avaliação deve priorizar os aspectos:',['Quantitativos sobre os qualitativos','Qualitativos sobre os quantitativos','Disciplinares','Comportamentais'],1,'Art. 24, V, a: prevalência dos qualitativos.']]},
+{m:'p',t:'Prática pedagógica e construção do conhecimento',v:[['btt2SfJ0V3M','Zabala: a prática educativa','Prof.ª Fabiana Firmino'],['S-ycKfMuCBA','A função social da escola','Focus Concursos']],k:['O professor é mediador; o aluno constrói o conhecimento ativamente.','Zabala: conteúdos conceituais (saber), procedimentais (saber fazer) e atitudinais (ser).','Sequências didáticas e o papel das relações interativas em sala.'],mt:['didat'],a:['Liste 3 exemplos de mediação que você usaria em sala.'],q:[['Para Zabala, saber fazer um resumo é um conteúdo:',['Conceitual','Factual','Procedimental','Atitudinal'],2,'Procedimentos são o saber fazer: técnicas, métodos, habilidades.'],['Na perspectiva construtivista o professor atua como:',['Transmissor único','Mediador','Fiscal','Espectador'],1,'Ele organiza situações em que o aluno constrói o conhecimento.']],pt:['Crase','GloKQ6dQAok','Prof.ª Eliane Vieira']},
+{m:'r',t:'Sábado de questões: Fundamentos e Prática (estilo IBAM)',v:[['Vyk8yRRjwLI','Simulado banca IBAM',''],['wZc3ECC79ac','Segredos das questões pedagógicas IBAM','Prof.ª Fernanda Nascimento']],k:['Resolva junto com o vídeo, pausando antes da resposta.','Anote cada erro com o motivo: é seu caderno de erros.','Repare nas palavras-chave que a IBAM usa nos enunciados.'],mt:['revIBAM'],a:['Resolva as questões do vídeo antes de ver a correção.','Comece o caderno de erros.'],pt:['Concordância verbal','jdqhnVUvqOc','Prof. Álvaro Ferreira']},
+{m:'r',t:'Revisão da semana 2 + Redação 2',v:[['lkDhyZROX5U','Dissertativo-argumentativo do zero','Prof.ª Chay']],k:['Revise o caderno de erros.','Repertório: LDB art. 24, Luckesi, Freire, Zabala.','60 minutos para a redação.'],mt:[],a:['Revisão de 30 min dos resumos.','Redação: "A avaliação como instrumento de aprendizagem, e não de exclusão".']},
+{m:'p',t:'Interdisciplinaridade e projetos',v:[['91y6lQOxAK0','Interdisciplinaridade e projetos (IBAM)','Mais Aprovação'],['wYwvtVRpYh4','Multi, inter e transdisciplinaridade','']],k:['Multi, pluri, inter e transdisciplinaridade: graus crescentes de integração entre disciplinas.','Ivani Fazenda: a interdisciplinaridade como atitude.','Pedagogia de projetos (Hernández e Ventura; origem em Dewey e Kilpatrick): parte de um problema real.'],mt:['inter'],a:['Esboce um projeto interdisciplinar de 2 semanas para uma turma.'],q:[['A integração mais profunda, que ultrapassa as fronteiras das disciplinas, é a:',['Multidisciplinaridade','Pluridisciplinaridade','Interdisciplinaridade','Transdisciplinaridade'],3,'Na transdisciplinaridade as fronteiras entre disciplinas são superadas.'],['A pedagogia de projetos parte de:',['Um problema ou questão de interesse dos alunos','Uma lista fixa de conteúdos','Provas bimestrais','Cópia do livro'],0,'O projeto nasce de uma pergunta significativa.']],pt:['Concordância nominal','J83S10smTgA','Prof.ª Eliane Vieira']},
+{m:'p',t:'Metodologias ativas',v:[['TsKYA57ZKyg','Metodologias ativas',''],['Sdu8r8JcJeA','Moran e Bacich: ensino híbrido','']],k:['Aluno protagonista; professor como mediador e curador (Moran, Bacich).','Sala de aula invertida, aprendizagem baseada em problemas e projetos, gamificação, instrução por pares.','Ensino híbrido: rotação por estações, laboratório rotacional, sala invertida e modelo flex.'],mt:[],a:['Leia os arts. 26 a 32 da LDB (currículo, Educação Infantil e Ensino Fundamental).'],q:[['Na sala de aula invertida o aluno:',['Estuda o conteúdo antes e usa a aula para atividades práticas','Só assiste a aulas expositivas','Faz provas em casa','Não usa tecnologia'],0,'A teoria vem antes; a aula vira espaço de aplicação.'],['Rotação por estações é um modelo de:',['Ensino tradicional','Ensino híbrido','Avaliação somativa','Educação a distância pura'],1,'Os alunos circulam por estações, uma delas geralmente on-line.']]},
+{m:'p',t:'Recursos de ensino e tecnologias digitais',v:[['KWuYxx4PrYw','Tecnologias digitais na educação',''],['lfjx0mAbwk4','TDIC em sala de aula','']],k:['TDIC são meio, não fim: servem ao objetivo de aprendizagem.','Modelo SAMR: substituição, aumento, modificação e redefinição.','BNCC, competência geral 5: cultura digital.'],mt:[],a:['Liste 5 recursos digitais e para que usaria cada um.'],q:[['No modelo SAMR, usar a tecnologia para criar tarefas antes impossíveis é:',['Substituição','Aumento','Modificação','Redefinição'],3,'Redefinição é o nível mais transformador.'],['A competência geral 5 da BNCC trata de:',['Cultura digital','Repertório cultural','Argumentação','Empatia'],0,'Compreender, usar e criar tecnologias digitais de forma crítica e ética.']],pt:['Regência verbal e nominal','Ul6rogRczCs']},
+{m:'p',t:'Educação digital, IA e Computação na Educação Básica',v:[['PBPowAUwKXw','BNCC Computação',''],['sfgz4w_liUA','Tecnologias digitais e metodologias ativas','']],k:['Lei 14.533/2023: Política Nacional de Educação Digital.','Res. CNE/CEB 1/2022: Computação na Educação Básica, complementar à BNCC, com três eixos: pensamento computacional, mundo digital e cultura digital.','IA na educação: uso ético, vieses, privacidade (LGPD) e autoria.'],mt:['pned','bncc'],a:['Anote os 3 eixos da Computação e um exemplo de atividade para cada.'],q:[['A Resolução CNE/CEB 1/2022 organiza a Computação nos eixos:',['Pensamento computacional, mundo digital e cultura digital','Robótica, programação e games','Hardware, software e redes','Letramento, numeracia e ciências'],0,'São os três eixos do complemento à BNCC.'],['A Política Nacional de Educação Digital foi instituída pela:',['Lei 13.185/2015','Lei 14.533/2023','Lei 9.394/1996','Lei 8.069/1990'],1,'Lei 14.533, de janeiro de 2023.']]},
+{m:'p',t:'Competências socioemocionais',v:[['VGLfbBV_enU','Competências socioemocionais',''],['Z7QobESh0_0','As 10 competências gerais da BNCC','Prof.ª Fabiana Firmino']],k:['BNCC: competência 8 (autoconhecimento e autocuidado), 9 (empatia e cooperação) e 10 (responsabilidade e cidadania).','CASEL: autoconsciência, autogestão, consciência social, habilidades de relacionamento e tomada de decisão responsável.','Devem ser trabalhadas de forma intencional e integrada ao currículo.'],mt:['bncc'],a:['Decore as 10 competências gerais com uma palavra-chave para cada.'],q:[['Qual competência geral da BNCC trata de autoconhecimento e autocuidado?',['Competência 2','Competência 5','Competência 8','Competência 10'],2,'8: conhecer-se, apreciar-se e cuidar da saúde física e emocional.'],['Empatia e cooperação correspondem à competência geral:',['7','8','9','10'],2,'A 9 trata de empatia, diálogo e cooperação.']],pt:['Pontuação','G8Stjzy-87k','Prof. Álvaro Ferreira']},
+{m:'r',t:'Sábado de revisão IBAM',v:[['BJ7_1dtkmUk','Revisaço IBAM: conhecimentos pedagógicos','Mais Aprovação'],['7S0AWWVBOYw','Questões de conhecimentos pedagógicos 2026','']],k:['Treine cerca de 3 minutos por questão.','Revise as erradas assistindo de novo ao trecho do tema.'],mt:['revIBAM','didat'],a:['Acompanhe o Revisaço com a apostila aberta.','Atualize o caderno de erros.']},
+{m:'r',t:'Revisão da semana 3 + Redação 3',v:[['qOD4l3G6GIQ','Redação para concurso: dissertação','Prof.ª Daniela Tatarin']],k:['Repertório da semana: metodologias ativas, BNCC, IA.'],mt:[],a:['Revisão de 30 min.','Redação: "O uso da inteligência artificial na escola: oportunidades e riscos".']},
+{m:'c',t:'Democratização da escola e gestão democrática',v:[['uwZiO8Cg598','Gestão democrática',''],['fHIrqW3FTik','Vitor Paro e a gestão escolar','']],k:['CF art. 206, VI e LDB art. 3º, VIII: gestão democrática do ensino público.','LDB art. 14: participação dos profissionais no projeto pedagógico e da comunidade em conselhos escolares.','LDB art. 15: progressiva autonomia pedagógica, administrativa e financeira.'],mt:['ldb'],a:['Leia os arts. 14 e 15 da LDB.'],q:[['A gestão democrática do ensino público está prevista em:',['CF art. 206, VI e LDB art. 3º, VIII','ECA art. 2º','LBI art. 1º','Lei 13.185'],0,'É princípio constitucional e da LDB.'],['Pela LDB, a comunidade participa da gestão por meio de:',['Conselhos escolares ou equivalentes','Votação do currículo nacional','Indicação do ministro','Provas externas'],0,'Art. 14, II.']],pt:['Colocação pronominal','6zsVwix7Uh0','Prof. Álvaro Ferreira']},
+{m:'c',t:'Projeto Político-Pedagógico',v:[['CHXSeVUli28','PPP segundo Ilma Veiga',''],['eLwNsGdpaOc','Planejamento e PPP','']],k:['LDB art. 12, I: a escola elabora e executa sua proposta pedagógica; art. 13, I: os docentes participam.','Veiga: o PPP é político e pedagógico ao mesmo tempo, construído coletivamente.','Marcos situacional, conceitual e operacional.'],mt:['ldb'],a:['Leia os arts. 12 e 13 da LDB: são as incumbências do professor (atribuições do cargo).'],q:[['Pela LDB, elaborar e executar a proposta pedagógica é incumbência:',['Do MEC','Dos estabelecimentos de ensino','Só do diretor','Do Conselho Tutelar'],1,'Art. 12, I.'],['Para Veiga, o PPP é:',['Documento burocrático feito por um técnico','Construção coletiva, política e pedagógica','Plano individual do professor','Regimento disciplinar'],1,'Envolve toda a comunidade escolar.']]},
+{m:'c',t:'Teorias do currículo',v:[['dtHV_5Sofyc','Documentos de identidade (Tomaz Tadeu)',''],['Q9BV0ceQbEY','Teorias do currículo','']],k:['Tomaz Tadeu da Silva: teorias tradicionais (Bobbitt, Tyler): eficiência, objetivos.','Teorias críticas (Apple, Giroux, Young, Freire): ideologia, poder, currículo oculto.','Teorias pós-críticas: identidade, diferença, multiculturalismo, gênero e raça.'],mt:['dcn'],a:['Quadro das 3 teorias com autores e conceitos-chave.'],q:[['O conceito de currículo oculto está associado às teorias:',['Tradicionais','Críticas','Tecnicistas','Behavioristas'],1,'As críticas revelam o que a escola ensina sem dizer.'],['Bobbitt e Tyler representam as teorias:',['Tradicionais','Críticas','Pós-críticas','Multiculturais'],0,'Foco em eficiência e objetivos.']],pt:['Semântica','h4OHFzePQII','Prof.ª Daniela Tatarin']},
+{m:'r',t:'Véspera de Natal: dia leve',v:[],k:['Sem matéria nova: só leitura leve.'],mt:['eca'],a:['Leia os arts. 53 a 59 do ECA (direito à educação).','Releia o caderno de erros (20 min).']},
+{m:'r',t:'Natal: descanso',v:[],k:['Descansar também faz parte do plano.'],mt:[],a:['Opcional: 15 min revisando as 10 competências da BNCC.']},
+{m:'c',t:'BNCC I: estrutura e Educação Infantil',v:[['fXsbPlO_-dE','Os 5 campos de experiência',''],['0aKNswtfZRE','Direitos de aprendizagem da Educação Infantil','']],k:['Res. CNE/CP 2/2017; 10 competências gerais.','Educação Infantil: 6 direitos de aprendizagem (conviver, brincar, participar, explorar, expressar, conhecer-se).','5 campos de experiência; faixas: bebês, crianças bem pequenas e crianças pequenas.'],mt:['bncc'],a:['Escreva os 5 campos de experiência de memória.'],q:[['Quantos são os campos de experiência da Educação Infantil na BNCC?',['3','5','6','10'],1,'O eu, o outro e o nós; corpo, gestos e movimentos; traços, sons, cores e formas; escuta, fala, pensamento e imaginação; espaços, tempos, quantidades, relações e transformações.'],['NÃO é direito de aprendizagem da Educação Infantil:',['Conviver','Brincar','Competir','Explorar'],2,'Os seis são conviver, brincar, participar, explorar, expressar e conhecer-se.']]},
+{m:'r',t:'Revisão da semana 4 + Redação 4',v:[],k:['Repertório: gestão democrática, PPP, currículo.'],mt:[],a:['Revisão de 30 min.','Redação: "Gestão democrática e participação da família na escola".']},
+{m:'c',t:'BNCC II: Ensino Fundamental e competências gerais',v:[['VciIrsXaXxc','As 10 competências gerais da BNCC','Prof. Davi'],['51TLV45EzfI','BNCC na prática','']],k:['Áreas, componentes, unidades temáticas, objetos de conhecimento e habilidades.','Código alfanumérico: EF01LP01 = Ensino Fundamental, 1º ano, Língua Portuguesa, habilidade 01.','A alfabetização é o foco dos dois primeiros anos do Ensino Fundamental.'],mt:['bncc'],a:['Decifre 3 códigos de habilidades no site da BNCC.'],q:[['No código EF01LP01, LP indica:',['Leitura e produção','Língua Portuguesa','Linguagem plena','Livro do professor'],1,'As letras finais indicam o componente curricular.'],['Pela BNCC, nos dois primeiros anos do Ensino Fundamental o foco é:',['A alfabetização','O vestibular','A educação financeira','A segunda língua'],0,'A ação pedagógica deve ter como foco a alfabetização.']],pt:['Coesão e coerência','MW3h3hBPFaA','Mais Aprovação']},
+{m:'c',t:'Temas Contemporâneos Transversais',v:[['5IIypsOO3a0','Temas Contemporâneos Transversais',''],['b3L-gRxvZko','TCTs na BNCC','Prof.ª Fabiana Firmino']],k:['6 macroáreas: Meio Ambiente, Economia, Saúde, Cidadania e Civismo, Multiculturalismo, Ciência e Tecnologia.','15 temas, como educação financeira, educação para o trânsito e diversidade cultural.','Abordagem transversal e integradora, não uma disciplina à parte.'],mt:['bncc'],a:['Liste as 6 macroáreas e 2 temas de cada.'],q:[['São macroáreas dos TCTs, EXCETO:',['Meio Ambiente','Economia','Religião','Saúde'],2,'Religião não é macroárea dos TCTs.'],['Os TCTs devem ser trabalhados de forma:',['Transversal e integradora','Como disciplina isolada','Só no Ensino Médio','Opcional, sem relação com o currículo'],0,'Atravessam os componentes curriculares.']],pt:['Interpretação de texto II','z0PX0-KjI6U']},
+{m:'c',t:'IDEB e avaliações em larga escala',v:[['fSpUvaCOhl4','Escala Saeb e Ideb','QEdu'],['3zeToARw0TE','Conversas sobre o Saeb','']],k:['IDEB (2007, Inep): combina fluxo escolar (aprovação, do Censo Escolar) e desempenho no Saeb; escala de 0 a 10.','Saeb: avaliação nacional da educação básica.','PISA (OCDE): estudantes de 15 anos.'],mt:['cf'],a:['Leia o art. 208 da CF (deveres do Estado com a educação).'],q:[['O IDEB combina:',['Fluxo escolar e desempenho no Saeb','Notas do Enem e do PISA','Frequência dos professores','Número de matrículas'],0,'Aprovação x proficiência.'],['O PISA avalia estudantes de:',['10 anos','15 anos','18 anos','21 anos'],1,'É aplicado pela OCDE a jovens de 15 anos.']]},
+{m:'r',t:'Véspera de Ano-Novo: dia leve',v:[],k:['Revisão do Módulo Currículo e Gestão.'],mt:[],a:['Revise os resumos de BNCC, TCTs e IDEB (20 min).']},
+{m:'r',t:'Ano-Novo: descanso',v:[],k:['Recarregue para a reta final.'],mt:[],a:['Descanse.']},
+{m:'i',t:'Educação Inclusiva: conceitos e marcos',v:[['Zd-Cs4XYGzY','Educação inclusiva','Prof.ª Carla Oliveira'],['LzaBSD6qmFw','Declaração de Salamanca','Mais Aprovação']],k:['Integração (o aluno se adapta) x inclusão (a escola se transforma).','Declaração de Salamanca (1994); Política Nacional de Educação Especial na Perspectiva da Educação Inclusiva (2008).','LDB art. 58: público da educação especial são estudantes com deficiência, TEA e altas habilidades/superdotação.'],mt:['ldb'],a:['Leia os arts. 58 a 60 da LDB.'],q:[['Na perspectiva inclusiva, quem deve se adaptar é:',['O aluno','A escola','A família','O laudo'],1,'A escola remove barreiras para todos.'],['Pela LDB, o público da educação especial inclui:',['Deficiência, TEA e altas habilidades/superdotação','Só deficiência física','Alunos repetentes','Alunos da EJA'],0,'Art. 58 da LDB.']],pt:['Tempos e modos verbais','_G8y60xyXpU','Prof. Álvaro Ferreira']},
+{m:'r',t:'Revisão da semana 5 + Redação 5',v:[['IGmZHrihXN8','Como argumentar bem na redação','Prof. Noslen']],k:['Repertório: BNCC, TCTs, IDEB, Salamanca.'],mt:[],a:['Revisão de 30 min.','Redação: "Avaliações em larga escala: o que os índices revelam e o que escondem".']},
+{m:'i',t:'Decretos 12.686/2025 e 12.773/2025',v:[['pUA5gcwuHow','Decreto 12.686: Política de Ed. Especial Inclusiva','Mais Aprovação'],['ooB2l29RcXw','Os dois decretos explicados','']],k:['O Decreto 12.686/2025 instituiu a Política Nacional de Educação Especial Inclusiva e a Rede Nacional de Educação Especial Inclusiva.','O Decreto 12.773/2025 alterou o 12.686.','São normas novas e expressamente cobradas: leia na íntegra, com foco em objetivos, princípios, público e diretrizes.'],mt:['d1','d2'],a:['Resumo de 1 página dos dois decretos.','Marque no texto os artigos alterados pelo 12.773.'],q:[['O Decreto 12.686/2025 instituiu:',['A Política Nacional de Educação Especial Inclusiva e a Rede Nacional','O novo PNE','O Sistema Nacional de Educação','A BNCC Computação'],0,'Ementa do decreto.'],['O Decreto 12.773/2025:',['Alterou o Decreto 12.686/2025','Revogou a LDB','Criou o Fundeb','Instituiu a BNCC'],0,'É um decreto de alteração.']]},
+{m:'i',t:'Atendimento Educacional Especializado (AEE)',v:[['MM6OsD4zjXM','AEE para concursos',''],['8BL4ha6Mjf8','Diretrizes operacionais do AEE','Prof. Davi']],k:['O AEE complementa ou suplementa a formação; não substitui a escolarização regular.','Res. CNE/CEB 4/2009: ofertado prioritariamente na sala de recursos multifuncionais, no turno inverso.','CF art. 208, III: AEE preferencialmente na rede regular de ensino.'],mt:[],a:['Liste 5 atribuições do professor do AEE.'],q:[['O AEE:',['Substitui a escolarização regular','Complementa ou suplementa a formação do aluno','É só para deficiência física','Ocorre apenas em escolas especiais'],1,'Ele é complementar/suplementar.'],['Pela Res. CNE/CEB 4/2009, o AEE ocorre prioritariamente:',['Na sala de recursos multifuncionais, no turno inverso','No mesmo horário da aula regular','Apenas em hospitais','Aos sábados'],0,'Para não tirar o aluno da sala comum.']],pt:['Pronomes','3fyN4DrdcOo']},
+{m:'i',t:'Lei Brasileira de Inclusão (13.146/15)',v:[['KHEIIKQkbT0','LBI para concursos',''],['1xhK1xo4YPI','LBI: direito à educação','Prof.ª Carla Oliveira']],k:['Art. 2º: pessoa com deficiência tem impedimento de longo prazo que, em interação com barreiras, pode obstruir sua participação plena.','Arts. 27 e 28: direito à educação em sistema educacional inclusivo em todos os níveis.','Escolas privadas não podem cobrar valores adicionais pelas adaptações.'],mt:['lbi'],a:['Leia os arts. 1º a 4º e 27 a 30 da LBI.'],q:[['Pela LBI, deficiência envolve impedimento de:',['Curto prazo','Longo prazo que, com barreiras, pode obstruir a participação','Qualquer dificuldade escolar','Só deficiências visíveis'],1,'Art. 2º: modelo social da deficiência.'],['Escolas privadas podem cobrar valor adicional pelas adaptações?',['Sim, sempre','Não, é vedado','Só no Ensino Médio','Só com laudo'],1,'Art. 28, § 1º.']]},
+{m:'i',t:'Currículo na perspectiva da inclusão e currículo adaptado',v:[['Yp37KkJRsTg','Currículo na perspectiva da inclusão',''],['srASiXFQDW0','Adaptação curricular e DUA','']],k:['Adaptações (flexibilizações) de acesso e pedagógicas: objetivos, conteúdos, métodos, avaliação e tempo.','DUA (Desenho Universal para a Aprendizagem): múltiplos meios de engajamento, representação e ação/expressão.','PEI: Plano Educacional Individualizado.'],mt:[],a:['Adapte uma atividade para um aluno com TEA e outro com baixa visão.'],q:[['O DUA propõe múltiplos meios de:',['Engajamento, representação e ação/expressão','Punição e recompensa','Seleção e exclusão','Memorização e repetição'],0,'São os três princípios do DUA.'],['PEI significa:',['Plano Educacional Individualizado','Programa Estadual de Inclusão','Prova Escolar Integrada','Projeto de Ensino Infantil'],0,'Planeja metas e apoios para cada estudante.']],pt:['Crase (revisão)','GloKQ6dQAok','Prof.ª Eliane Vieira']},
+{m:'i',t:'Transtornos e dificuldades de aprendizagem',v:[['dNJCSwozOpk','Transtornos de aprendizagem',''],['MFBjAjsg5FU','Lei 14.254/2021: dislexia e TDAH','Mais Aprovação']],k:['Transtornos: origem neurobiológica (dislexia, discalculia, disgrafia, disortografia, TDAH, TEA).','Dificuldades: causas pedagógicas, emocionais ou sociais, geralmente transitórias.','Lei 14.254/2021: acompanhamento integral de educandos com dislexia, TDAH ou outro transtorno de aprendizagem.'],mt:['tdah'],a:['Tabela: transtorno, sinais e estratégias em sala.'],q:[['Dificuldade específica e persistente em matemática é a:',['Dislexia','Discalculia','Disgrafia','Disortografia'],1,'Dislexia é leitura; disgrafia, traçado; disortografia, ortografia.'],['Os transtornos de aprendizagem têm origem:',['Neurobiológica','Só pedagógica','Só emocional','Na falta de esforço'],0,'Diferente das dificuldades, que costumam ser transitórias.']]},
+{m:'i',t:'Bullying, cyberbullying e Lei 13.185/2015',v:[['ff3e2GDklZ8','Lei 13.185/2015 comentada','Mais Aprovação'],['06U6gp47G3k','Lei 14.811/2024: bullying é crime','']],k:['Bullying: violência física ou psicológica intencional e repetitiva, sem motivação evidente, com desequilíbrio de poder.','Cyberbullying: intimidação sistemática pela rede mundial de computadores.','Art. 3º: verbal, moral, sexual, social, psicológica, física, material e virtual. A Lei 14.811/2024 levou bullying e cyberbullying ao Código Penal.'],mt:['bulPDF','bul','bul2'],a:['Leia a Lei 13.185 inteira (é curta).'],q:[['Para a Lei 13.185/2015, bullying é violência física ou psicológica:',['Intencional e repetitiva, com desequilíbrio de poder','Única e acidental','Só entre adultos','Somente física'],0,'Art. 1º, § 1º.'],['A lei que incluiu bullying e cyberbullying no Código Penal é a:',['Lei 14.811/2024','Lei 13.146/2015','Lei 9.394/1996','Lei 14.254/2021'],0,'Criou o art. 146-A do Código Penal.']]},
+{m:'r',t:'Revisão da semana 6 + Redação 6',v:[],k:['Repertório: LBI, Salamanca, DUA, Lei 13.185.'],mt:[],a:['Revisão de 30 min.','Redação: "Bullying e cyberbullying: o papel da escola na prevenção".']},
+{m:'l',t:'Constituição Federal: arts. 205 a 214',v:[['8Oecp-yNFbA','A educação na Constituição',''],['TYYSQgyrTx0','Arts. 205 a 214 para concursos','']],k:['Art. 205: educação é direito de todos e dever do Estado e da família.','Art. 208: educação básica obrigatória e gratuita dos 4 aos 17 anos.','Art. 211: municípios atuam prioritariamente no Ensino Fundamental e na Educação Infantil.','Art. 212: União aplica no mínimo 18%; estados, DF e municípios, 25%. Art. 212-A: Fundeb. Art. 214: PNE decenal.'],mt:['cf'],a:['Leitura de lei seca: arts. 205 a 214.'],q:[['A educação básica obrigatória e gratuita, pela CF, vai dos:',['4 aos 17 anos','6 aos 14 anos','0 aos 17 anos','7 aos 18 anos'],0,'Art. 208, I.'],['Os municípios aplicam em manutenção e desenvolvimento do ensino no mínimo:',['18%','25%','30%','10%'],1,'Art. 212: 25% da receita de impostos.']],pt:['Concordância (revisão)','kFVQOkfV9sk','Prof.ª Eliane Vieira']},
+{m:'l',t:'LDB completa',v:[['Va3nPdaQhNU','LDB 2026 com atualizações','Mais Aprovação'],['uf7C0NoVB4k','Revisão da LDB','']],k:['Art. 3º (princípios), art. 4º (dever do Estado), art. 6º (matrícula a partir dos 4 anos).','Art. 24: 800 horas em no mínimo 200 dias letivos; Ensino Fundamental de 9 anos, com início aos 6.','Arts. 37 e 38 (EJA), 58 a 60 (educação especial), 61 a 67 (profissionais da educação).'],mt:['ldbPDF','ldb'],a:['Faça 20 cartões de revisão (pergunta e resposta) com os artigos mais cobrados.'],q:[['A carga horária mínima anual do Ensino Fundamental é de:',['600 h em 180 dias','800 h em 200 dias letivos','1.000 h em 220 dias','720 h em 200 dias'],1,'Art. 24, I.'],['O Ensino Fundamental, pela LDB, dura:',['8 anos','9 anos, com início aos 6','10 anos','9 anos, com início aos 7'],1,'Art. 32.']]},
+{m:'l',t:'ECA',v:[['MwtOuvpftV8','ECA para professores','Mais Aprovação'],['oQmr7Ymh008','ECA 2026: aula 1','']],k:['Art. 2º: criança até 12 anos incompletos; adolescente de 12 a 18.','Arts. 53 a 59: direito à educação. Art. 56: dirigentes comunicam ao Conselho Tutelar maus-tratos, faltas reiteradas e elevada repetência.','Art. 18-A: direito de ser educado sem castigo físico. Art. 245: infração por não comunicar maus-tratos.'],mt:['ecaPDF','eca'],a:['Leia os arts. 1º a 6º, 18-A, 53 a 59, 131 a 136 e 245.'],q:[['Para o ECA, adolescente é a pessoa entre:',['10 e 18 anos','12 e 18 anos','12 e 21 anos','14 e 18 anos'],1,'Art. 2º.'],['Maus-tratos envolvendo alunos devem ser comunicados pelos dirigentes ao:',['Conselho Tutelar','MEC','Conselho de Classe','Sindicato'],0,'Art. 56, I.']],pt:['Regência e crase (revisão)','Y5ChEVWOWRk']},
+{m:'l',t:'Novo PNE: Lei 15.388/2026',v:[['EsiYTkQpZCo','Os 19 objetivos do novo PNE','Prof.ª Carla Oliveira'],['zqLH2EV-hq8','As diretrizes do novo PNE','']],k:['Plano decenal (CF art. 214), sancionado em abril de 2026; o edital cobra também os anexos.','Organizado em 19 objetivos, com metas e estratégias.','Foque no que toca o professor: alfabetização, inclusão, valorização docente e financiamento.'],mt:['pne'],a:['Liste os objetivos do PNE com uma palavra-chave cada.'],q:[['O novo PNE (Lei 15.388/2026) está organizado em:',['19 objetivos','20 metas','10 eixos','5 campos'],0,'O novo plano traz 19 objetivos.'],['O PNE tem vigência:',['Anual','Decenal (10 anos)','Quadrienal','Permanente'],1,'CF art. 214.']]},
+{m:'l',t:'Sistema Nacional de Educação: LC 220/2025',v:[['RhBR_fOtAiw','O que é o Sistema Nacional de Educação',''],['ZnyJYQPx_fU','SNE em debate','']],k:['Institui o SNE e fixa normas de cooperação entre União, estados, DF e municípios.','Relaciona-se ao regime de colaboração (CF art. 211) e ao PNE (art. 214).','Anote as instâncias de pactuação e as responsabilidades de cada ente.'],mt:['sne'],a:['Resumo de 1 página da LC 220.'],q:[['A LC 220/2025:',['Institui o SNE e fixa normas de cooperação entre os entes','Cria o IDEB','Institui a BNCC','Trata do bullying'],0,'É a lei do Sistema Nacional de Educação.']]},
+{m:'l',t:'EJA (Res. CNE/CEB 3/2025) e Computação',v:[['UFmQG4gVgRI','Diretrizes operacionais da EJA','Mais Aprovação']],k:['Diretrizes Operacionais Nacionais da EJA (2025): leia os artigos iniciais e as formas de oferta.','LDB arts. 37 e 38: exames para maiores de 15 anos (Fundamental) e de 18 anos (Médio).','Revise os 3 eixos da Computação (Res. CNE/CEB 1/2022).'],mt:['eja','ldb'],a:['Resumo da Resolução da EJA.'],q:[['Pela LDB, o exame supletivo de Ensino Fundamental é para maiores de:',['15 anos','18 anos','14 anos','16 anos'],0,'Art. 38, § 1º, I.']]},
+{m:'r',t:'Revisão da semana 7 + Redação 7',v:[],k:['Repertório: CF, ECA, PNE.'],mt:[],a:['Revisão de 30 min da legislação.','Redação: "Educação de Jovens e Adultos como direito".']},
+{m:'l',t:'São João de Meriti + atribuições do cargo',v:[['_-baARCJK9k','Conheça São João de Meriti',''],['uzrV8a5dAjY','Questões da Lei Orgânica de SJM (IBAM)','']],k:['Município da Baixada Fluminense, emancipado de Nova Iguaçu em 1947, conhecido pela altíssima densidade demográfica.','Estude história, bairros, símbolos, economia e dados do IBGE.','Releia no edital as atribuições do Professor II e ligue com a LDB art. 13.'],mt:[],a:['Faça 15 cartões de revisão sobre o município.','Releia as atribuições do cargo no edital.'],q:[['São João de Meriti fica na:',['Baixada Fluminense','Região Serrana','Costa Verde','Região dos Lagos'],0,'Faz divisa com o Rio de Janeiro, Duque de Caxias, Belford Roxo e Nilópolis.']]},
+{m:'r',t:'Simulado 1: modelo IBAM',v:[['7v97vNHWbus','20 questões modelo IBAM','Prof. Ramon Matos']],k:['Simule a prova: tempo marcado, sem consulta.','Corrija e calcule a nota pelos pesos.'],mt:['revIBAM'],a:['Resolva as questões antes da correção.','Nota: específicas x 3 + português x 2 + legislação x 1.','Liste seus 5 temas mais fracos.']},
+{m:'r',t:'Revisão: Fundamentos e Prática',v:[['qz1YEsRVanU','Questões: Piaget, Vygotsky e Wallon',''],['MxCBZaE163U','Didática: simulado','Mais Aprovação']],k:['Foque nos temas mais errados no simulado.'],mt:['didat'],a:['Releia os resumos de Fundamentos e Prática.']},
+{m:'r',t:'Revisão: Currículo, Gestão e Inclusão',v:[['jxaVx8P20lA','Gestão democrática e PPP',''],['D2MFZDWVDmo','Simulado: gestão democrática','']],k:['BNCC, PPP, gestão democrática, inclusão e decretos de 2025.'],mt:[],a:['Releia os resumos dos módulos Currículo e Inclusão.']},
+{m:'r',t:'Revisão: lei seca',v:[['tskueqjyDew','15 questões de ECA','']],k:['CF 205 a 214, LDB, ECA, LBI, Lei 13.185, PNE, SNE e decretos.'],mt:['ldb','eca'],a:['Releia os artigos marcados.','Revise os cartões de legislação.']},
+{m:'r',t:'Simulado 2 + Redação 8',v:[['IDvKxdsws5g','Questões IBAM: aula 1','']],k:['Último simulado completo.'],mt:['revIBAM'],a:['Simulado cronometrado.','Redação final: tema livre sobre educação.']},
+{m:'r',t:'Revisão do caderno de erros',v:[],k:['Só o caderno de erros e os cartões de revisão.'],mt:[],a:['Revise o caderno de erros completo.']},
+{m:'r',t:'Revisão leve: mapas mentais',v:[],k:['Nada de matéria nova.'],mt:[],a:['Revise mapas mentais (1h).','Confira o local da prova.']},
+{m:'r',t:'Véspera da prova: descanso ativo',v:[],k:['Durma bem. Confira local, horário, documento com foto e caneta permitida.'],mt:[],a:['Leitura leve de 30 min dos pontos-chave.','Separe documentos e roupa; durma cedo.']}
+];
+/* ---------- utilidades ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TH=id=>`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+const START=new Date(2026,11,1),EXAM=new Date(2027,0,27),DAY=864e5;
+const WD=['dom','seg','ter','qua','qui','sex','sáb'];
+const dt=i=>new Date(2026,11,1+i);
+const fd=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
+const tIdx=()=>{const n=new Date();return Math.floor((new Date(n.getFullYear(),n.getMonth(),n.getDate())-START)/DAY)};
+const todayI=()=>Math.min(Math.max(tIdx(),0),D.length-1);
+D.forEach(d=>{d.m2=(d.mt||[]).filter(Boolean)});
+let S={done:{},q:{},vis:{}};
+try{const x=JSON.parse(localStorage.getItem('rumo-sjm'));if(x)S=Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('rumo-sjm',JSON.stringify(S))}catch(e){}};
+/* tarefas de cada dia */
+function tasks(i){const d=D[i],t=[];
+ d.v.forEach((v,n)=>t.push({id:`${i}v${n}`,k:'v'}));
+ if(d.pt)t.push({id:`${i}pt`,k:'v'});
+ d.a.forEach((a,n)=>t.push({id:`${i}a${n}`,k:'a',tx:a}));
+ (d.q||[]).forEach((q,n)=>t.push({id:`${i}q${n}`,k:'q'}));
+ return t}
+const ALL=D.map((_,i)=>tasks(i));
+const isDone=x=>x.k==='q'?S.q[x.id]!==undefined:!!S.done[x.id];
+const pct=i=>{const t=ALL[i];return t.length?Math.round(t.filter(isDone).length/t.length*100):100};
+/* ---------- topo e início ---------- */
+function header(){const n=new Date(),left=Math.ceil((EXAM-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/DAY);
+ $('#cd').innerHTML=left>1?`<b>${left}</b> dias<span class="lg"> para a prova</span>`:left===1?'<b>Amanhã</b> é a prova':left===0?'<b>Hoje</b> é dia de prova':'Prova realizada';}
+function home(){const i=todayI(),d=D[i],v=d.v[0]||(d.pt&&[d.pt[1]]);
+ const before=tIdx()<0;
+ $('#todayCard').innerHTML=`<a class="th" href="#aula-${i+1}" style="background-image:url(${v?TH(v[0]):''})" aria-label="Abrir a aula">${v?'<span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span>':''}</a>
+ <div class="tx"><span class="eye">${before?'Primeira aula':'Aula de hoje'} · Dia ${i+1} de ${D.length}</span><h1>${esc(d.t)}</h1>
+ <span class="meta">${M[d.m][0]} · ${d.v.length+(d.pt?1:0)} vídeo${d.v.length+(d.pt?1:0)===1?'':'s'} · ${pct(i)}% feito</span>
+ <span style="margin-top:auto"><a class="btn" href="#aula-${i+1}">${pct(i)>0?'Continuar aula':'Começar aula'}</a></span></div>`;
+ const tot=ALL.flat(),dn=tot.filter(isDone).length,p=Math.round(dn/tot.length*100);
+ $('#ring').style.setProperty('--p',p);$('#pct').textContent=p+'%';
+ $('#kDone').textContent=D.filter((_,k)=>pct(k)===100&&ALL[k].length).length+' de '+D.length;
+ let st=0;for(let k=Math.min(tIdx(),D.length-1);k>=0;k--){if(pct(k)>0)st++;else if(k<tIdx())break}
+ $('#kStreak').textContent=st;
+ $('#kQ').textContent=Object.entries(S.q).filter(([id,a])=>{const[x,y]=id.split('q');return D[x]&&D[x].q[y]&&D[x].q[y][2]===a}).length;
+ const ws=Math.max(0,Math.min(i-((dt(i).getDay()+6)%7),D.length-7));
+ let w='';for(let k=ws;k<ws+7&&k<D.length;k++){const x=dt(k);w+=`<a class="wd${k===tIdx()?' now':''}" href="#aula-${k+1}"><small>${WD[x.getDay()]}</small><b>${x.getDate()}</b><div class="dot"><i style="width:${pct(k)}%"></i></div></a>`}
+ $('#week').innerHTML=w;
+ $('#mods').innerHTML=Object.entries(M).map(([k,m])=>{const ids=D.map((d,j)=>d.m===k?j:-1).filter(j=>j>=0),t=ids.flatMap(j=>ALL[j]),p=t.length?Math.round(t.filter(isDone).length/t.length*100):0;
+  return `<a class="card mod" href="#cronograma" data-f="${k}"><span class="mi" style="background:${m[1]}">${m[0][0]}</span><h3>${m[0]}</h3><p>${m[2]}</p><div class="bar"><i style="width:${p}%;background:${m[1]}"></i></div><small class="meta">${ids.length} aulas · ${p}% concluído</small></a>`}).join('');}
+/* ---------- aula ---------- */
+let cur=0,vsel=0,tab='resumo';
+function vids(i){const d=D[i],v=d.v.map((x,n)=>({id:x[0],t:x[1],p:x[2],tid:`${i}v${n}`}));if(d.pt)v.push({id:d.pt[1],t:'Português: '+d.pt[0],p:d.pt[2]||'',tid:`${i}pt`});return v}
+function lesson(){const i=cur,d=D[i],m=M[d.m],V=vids(i),x=dt(i);if(vsel>=V.length)vsel=0;const v=V[vsel];
+ const mats=d.m2.map(k=>L[k]).filter(Boolean);
+ const qs=d.q||[];
+ const nx=D[i+1];const nv=nx&&(nx.v[0]||(nx.pt&&[nx.pt[1]]));
+ $('#aula').innerHTML=`<div class="lesson"><div>
+ <div class="crumb"><span class="tag" style="background:${m[1]}">${m[0]}</span><span>Dia ${i+1} · ${WD[x.getDay()]}, ${fd(x)}</span>${i===tIdx()?'<b style="color:var(--acc)">Hoje</b>':''}</div>
+ <h1>${esc(d.t)}</h1>
+ ${v?`<div class="player" id="pl"><button class="fac" id="fac" style="background-image:url(${TH(v.id)})" aria-label="Reproduzir ${esc(v.t)}"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>${esc(v.t)}</b><span>${v.p?esc(v.p)+' · ':''}Vídeo ${vsel+1} de ${V.length}</span></span></button></div>
+ <div class="watch"><label class="chk"><input type="checkbox" data-t="${v.tid}" ${S.done[v.tid]?'checked':''}> Assisti a este vídeo</label>${V.length>1&&vsel<V.length-1?'<button class="btn gh" id="nv">Próximo vídeo →</button>':''}</div>
+ ${V.length>1?`<div class="vlist">${V.map((y,n)=>`<button class="vi${n===vsel?' on':''}" data-v="${n}"><span class="mini${S.done[y.tid]?' ok':''}" style="background-image:url(${TH(y.id)})"></span><span>${esc(y.t)}<small>${y.p?esc(y.p):'Vídeo '+(n+1)}</small></span></button>`).join('')}</div>`:''}`
+ :`<div class="card resumo"><h3>Dia sem videoaula</h3><p style="margin:0">Hoje o foco é revisão e prática. Veja as atividades abaixo.</p></div>`}
+ <div class="tabs" role="tablist">
+  <button class="tab${tab==='resumo'?' on':''}" data-tab="resumo">Resumo da aula</button>
+  <button class="tab${tab==='ativ'?' on':''}" data-tab="ativ">Atividades (${d.a.length})</button>
+  ${qs.length?`<button class="tab${tab==='quiz'?' on':''}" data-tab="quiz">Exercícios (${qs.length})</button>`:''}
+  ${mats.length?`<button class="tab${tab==='mat'?' on':''}" data-tab="mat">Apostilas (${mats.length})</button>`:''}
+ </div>
+ <div class="pane${tab==='resumo'?' on':''}"><div class="card resumo"><h3>O que você precisa saber</h3><ul>${d.k.map(z=>`<li>${esc(z)}</li>`).join('')}</ul>${d.pt?`<div class="tip"><b>Português do dia:</b> ${esc(d.pt[0])}. Assista ao vídeo de Português na lista acima (30 min).</div>`:''}</div></div>
+ <div class="pane${tab==='ativ'?' on':''}"><div class="tasks">${d.a.map((a,n)=>{const id=`${i}a${n}`;return `<div class="card task${S.done[id]?' done':''}"><label class="chk"><input type="checkbox" data-t="${id}" ${S.done[id]?'checked':''}><span>${esc(a)}</span></label></div>`}).join('')}</div></div>
+ ${qs.length?`<div class="pane${tab==='quiz'?' on':''}">${qs.map((q,n)=>{const id=`${i}q${n}`,ans=S.q[id];return `<div class="card q${ans!==undefined?' ans':''}"><p>${n+1}. ${esc(q[0])}</p><div class="opts">${q[1].map((o,j)=>`<button class="opt${ans!==undefined&&j===q[2]?' right':''}${ans===j&&j!==q[2]?' wrong':''}" data-q="${id}" data-o="${j}" ${ans!==undefined?'disabled':''}>${'ABCD'[j]}) ${esc(o)}</button>`).join('')}</div><div class="exp">${ans===q[2]?'<b style="color:var(--ok)">Acertou!</b> ':'<b style="color:var(--acc)">Resposta: '+'ABCD'[q[2]]+'.</b> '}${esc(q[3])}</div></div>`}).join('')}</div>`:''}
+ ${mats.length?`<div class="pane${tab==='mat'?' on':''}"><div class="mats">${mats.map(z=>matCard(z)).join('')}</div></div>`:''}
+ </div>
+ <aside class="side">
+  <div class="card sideb"><h3>Progresso desta aula</h3><div class="dp">${pct(i)}%</div><div class="bar"><i style="width:${pct(i)}%;background:var(--ok)"></i></div>
+   <button class="btn done-b" id="all">${pct(i)===100?'Aula concluída ✓':'Marcar aula como concluída'}</button></div>
+  <div class="card sideb"><h3>Navegar</h3><div class="navl">
+   ${nx?`<a class="nextc" href="#aula-${i+2}"><span class="mini" style="background-image:url(${nv?TH(nv[0]):''})"></span><span><small>Próxima · ${fd(dt(i+1))}</small><b>${esc(nx.t)}</b></span></a>`:''}
+   <div style="display:flex;gap:8px">${i>0?`<a class="btn gh" style="flex:1" href="#aula-${i}">← Anterior</a>`:''}<a class="btn gh" style="flex:1" href="#cronograma">Cronograma</a></div>
+  </div></div>
+ </aside></div>`;}
+const matCard=z=>`<a class="card mat" href="${esc(z[1])}" target="_blank" rel="noopener"><span class="ic" style="background:${z[2]==='PDF'?'#ef4444':z[2]==='LEI'?'#4338ca':'#0ea5e9'}">${z[2]}</span><span><b>${esc(z[0])}</b><small>${z[2]==='PDF'?'Apostila em PDF':z[2]==='LEI'?'Texto oficial':'Site oficial'}</small></span><span class="go">↗</span></a>`;
+let blocked=false;
+function fallback(){const V=vids(cur),v=V[vsel];if(!v||!$('#pl'))return;
+ $('#pl').innerHTML=`<a class="fac" href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noopener" style="background-image:url(${TH(v.id)})"><span class="pb"><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span><span class="cap"><b>${esc(v.t)}</b><span>Toque para assistir em tela cheia</span></span></a>`;}
+document.addEventListener('securitypolicyviolation',e=>{if(/youtube/.test(e.blockedURI||'')){blocked=true;fallback()}});
+function play(){const V=vids(cur),v=V[vsel];if(!v)return;if(blocked){fallback();window.open('https://www.youtube.com/watch?v='+v.id,'_blank');return}
+ $('#pl').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3&color=white" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;}
+/* ---------- cronograma ---------- */
+let filt='all';
+function sched(){$('#filt').innerHTML=[['all','Todos'],...Object.entries(M).map(([k,m])=>[k,m[0]])].map(([k,n])=>`<button class="chip${filt===k?' on':''}" data-fl="${k}">${n}</button>`).join('');
+ let h='',lastW=-1;D.forEach((d,i)=>{if(filt!=='all'&&d.m!==filt)return;const x=dt(i),wk=Math.floor((i+1)/7);
+  if(wk!==lastW){h+=(lastW>=0?'</div>':'')+`<div class="wk">Semana ${wk+1}</div><div class="rows">`;lastW=wk}
+  const v=d.v[0]||(d.pt&&[d.pt[1]]),p=pct(i);
+  h+=`<a class="card row${i===tIdx()?' now':''}${p===100?' full':''}" href="#aula-${i+1}"><span class="dt">${WD[x.getDay()]}, ${fd(x)}<small>Dia ${i+1}</small></span><span class="th2" style="background-image:url(${v?TH(v[0]):''})"></span><span><b>${esc(d.t)}</b><small>${M[d.m][0]}${d.pt?' · Português: '+esc(d.pt[0]):''}</small></span><span class="pc">${p===100?'✓':p+'%'}</span></a>`});
+ h+=(lastW>=0?'</div>':'')+(filt==='all'?`<div class="wk">Quarta, 27/01: dia da prova</div>`:'');
+ $('#sched').innerHTML=h;}
+function lib(){$('#lib').innerHTML=LIB.map(([n,ks])=>`<div class="sec"><h2>${n}</h2></div><div class="mats">${ks.map(k=>matCard(L[k])).join('')}</div>`).join('');}
+/* ---------- rotas ---------- */
+function route(){let h=(location.hash||'#inicio').slice(1),v='inicio';
+ if(h==='hoje'){cur=todayI();vsel=0;tab='resumo';history.replaceState(null,'','#aula-'+(cur+1));v='aula'}
+ else if(/^aula-\d+$/.test(h)){const n=+h.split('-')[1]-1;if(n>=0&&n<D.length){if(n!==cur){vsel=0;tab='resumo'}cur=n;v='aula'}}
+ else if(['cronograma','materiais','prova'].includes(h))v=h;
+ document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+ document.querySelectorAll('[data-n]').forEach(a=>a.classList.toggle('on',a.dataset.n===v));
+ render(v);window.scrollTo(0,0);}
+function render(v){header();if(v==='inicio')home();if(v==='aula')lesson();if(v==='cronograma')sched();if(v==='materiais')lib();if(v==='prova')$('#code').value=btoa(unescape(encodeURIComponent(JSON.stringify(S))));}
+const curView=()=>document.querySelector('.view.on').id.slice(2);
+/* ---------- eventos ---------- */
+document.addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked)S.done[t]=1;else delete S.done[t];save();lesson();});
+document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-f]');if(!b)return;
+ if(b.id==='fac'){play();S.done[vids(cur)[vsel].tid]=1;save();const c=document.querySelector('.watch input');if(c)c.checked=true;return}
+ if(b.dataset.v!==undefined){vsel=+b.dataset.v;lesson();$('#pl')&&$('#pl').scrollIntoView({behavior:'smooth',block:'center'});return}
+ if(b.id==='nv'){vsel++;lesson();return}
+ if(b.dataset.tab){tab=b.dataset.tab;lesson();return}
+ if(b.dataset.q){S.q[b.dataset.q]=+b.dataset.o;save();lesson();return}
+ if(b.id==='all'){ALL[cur].forEach(x=>{if(x.k!=='q')S.done[x.id]=1});save();lesson();return}
+ if(b.dataset.fl){filt=b.dataset.fl;sched();return}
+ if(b.dataset.f){filt=b.dataset.f;return}
+ if(b.id==='copy'){const c=$('#code');c.select();(navigator.clipboard?navigator.clipboard.writeText(c.value):Promise.reject()).then(()=>$('#impMsg').textContent='Código copiado. Cole no outro aparelho em "A prova".').catch(()=>{document.execCommand('copy');$('#impMsg').textContent='Código copiado.'});return}
+ if(b.id==='imp'){const c=$('#code');if(c.readOnly){c.readOnly=false;c.value='';c.placeholder='Cole aqui o código e toque de novo no botão';c.focus();b.textContent='Importar código colado';return}
+  try{const x=JSON.parse(decodeURIComponent(escape(atob(c.value.trim()))));S.done=Object.assign(S.done,x.done||{});S.q=Object.assign(S.q,x.q||{});save();$('#impMsg').textContent='Progresso importado com sucesso.';c.readOnly=true;b.textContent='Colar código de outro aparelho';render('prova')}catch(err){$('#impMsg').textContent='Código inválido. Confira se copiou inteiro.'}}
+});
+window.addEventListener('hashchange',route);
+route();
+}
+</script>
+</body>
+</html>
