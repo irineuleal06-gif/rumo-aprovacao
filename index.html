@@ -490,7 +490,7 @@ async function play(){const V=vids(cur),v=V[vsel];if(!v)return;if(blocked){fallb
  const ok=await ytApi();
  if(!ok||!$('#ytp')){$('#pl').innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0&modestbranding=1&playsinline=1&iv_load_policy=3" title="${esc(v.t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;return}
  ytP=new YT.Player('ytp',{host:'https://www.youtube-nocookie.com',videoId:v.id,width:'100%',height:'100%',playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1,iv_load_policy:3},
-  events:{onError:()=>vErr(v),onStateChange:e=>{if(e.data===0){S.done[v.tid]=1;save()}}}});}
+  events:{onError:()=>vErr(v),onStateChange:e=>{if(e.data===0){S.done[v.tid]=1;save();const c=document.querySelector('.watch input');if(c)c.checked=true}}}});}
 /* ---------- cronograma ---------- */
 let filt='all';
 function sched(){$('#filt').innerHTML=[['all','Todos'],...Object.entries(M).map(([k,m])=>[k,m[0]])].map(([k,n])=>`<button class="chip${filt===k?' on':''}" data-fl="${k}">${n}</button>`).join('');
@@ -516,7 +516,7 @@ const curView=()=>document.querySelector('.view.on').id.slice(2);
 /* ---------- eventos ---------- */
 document.addEventListener('change',e=>{const t=e.target.dataset.t;if(!t)return;if(e.target.checked)S.done[t]=1;else delete S.done[t];save();lesson();});
 document.addEventListener('click',e=>{const b=e.target.closest('button,a[data-f]');if(!b)return;
- if(b.id==='fac'){play();S.done[vids(cur)[vsel].tid]=1;save();const c=document.querySelector('.watch input');if(c)c.checked=true;return}
+ if(b.id==='fac'){play();return}
  if(b.dataset.v!==undefined){vsel=+b.dataset.v;lesson();$('#pl')&&$('#pl').scrollIntoView({behavior:'smooth',block:'center'});return}
  if(b.id==='nv'){vsel++;lesson();return}
  if(b.dataset.tab){tab=b.dataset.tab;lesson();return}
